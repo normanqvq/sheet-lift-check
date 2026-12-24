@@ -1,7 +1,8 @@
 # sheet-lift-check
 
 A machine pulls the protective film off a sheet of **prepreg** (resin-impregnated fibre, the raw
-material of composite parts), starting at one corner. One fixed monochrome camera looks at that corner. This program answers a single question from the picture:
+material of composite parts), starting at one corner. One fixed monochrome camera looks at that corner.
+This program answers a single question from the picture:
 **did the film corner lift, or does the machine have to pull again?**
 
 ![Synthetic examples with the program's answers](docs/demo.png)
@@ -89,6 +90,10 @@ camera position; they have to be measured again for any other.
 - Several thresholds were chosen by looking at pictures from one station, not fitted on a large data set.
 
 ## Not included
+
+This is the cleaned public export of a private repository, developed from October to December 2026 in about 490 commits.
+The work was done for a company's production machine, so the commit history stays private for confidentiality:
+it contains measurements from real pictures and details of the equipment.
 
 The camera pictures, anything made from them (crops, labels, figures), the trained networks and the camera and machine
 interface are not published. `selftest_film.onnx` was trained on synthetic pictures only and must not judge real ones.
