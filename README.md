@@ -47,8 +47,60 @@ ONNX and run with OpenCV only:
 **A larger model was compared, not deployed.** `scripts/train/seg_compare.py` trains a small segmentation head on a
 frozen DINOv2 ViT-S/14 and compares it with a patch network from scratch, a fine-tuned ResNet-18 and the rules, holding
 out one day at a time. Models, settings and pass criteria of the first round were fixed before its first run; the area
-limit of the second round was chosen after the first and fixed before the new pictures were seen. It needs `timm`,
+limit of the second round was chosen after the first and fixed before the new pictures were seen. The results are
+[below](#larger-models-against-the-rules). It needs `timm`,
 which is not a dependency: `uv run --with timm python scripts/train/seg_compare.py ...`.
+
+## Results on real pictures
+
+Pictures from the production cameras, labelled one by one at full resolution. They are confidential and not in this
+repository, so these numbers cannot be reproduced from it. The first table was measured with the code and the example
+configurations published here: rules only, one picture per decision.
+
+| pictures | not lifted, judged OK (**must be 0**) | lifted, judged NG (one extra pull) |
+| --- | --- | --- |
+| white film, **never seen before** (29) | **0 of 13** | 6 of 16 |
+| white film, used to develop the rules (133) | 0 of 41 | 12 of 92 |
+| thin film, never seen before (11) | no such picture | 2 of 11 |
+
+How to read it:
+
+- **Only the never-seen rows say something about new pictures.** They were all taken on one day, and labelled before the
+  program was run on them. The rules were tuned on the pictures of the second row, which also contains a few repeated
+  shots; 3 more pictures were too unclear to label, and the program answered NG to all 3.
+- **0 of 13 is a small sample:** the true rate could still be as high as about 20 % (95 % confidence). 12 of the 13 were
+  taken before the pull and the last one shows a hand holding the film. A pull that really failed in the final set-up is
+  not among them, because there was no such picture. This is the biggest gap in the evidence.
+- **In the never-seen white-film pictures, the misses came with the background.** With white paper behind the sheet, as in
+  the final set-up, all 9 lifted corners were found. Without it 6 of 7 were answered `unsure`, which counts as NG.
+- **Wrong OKs in front of white paper are untested on real pictures:** no not-lifted picture in either white-film row has
+  the paper along both edges.
+- With the trained networks added, the never-seen rows stay the same and the second row has 10 misses instead of 12,
+  still with 0 wrong OKs.
+
+### Larger models against the rules
+
+60 of the white-film pictures above, 26 not lifted (18 of them taken before the pull) and 34 lifted. Each trained model was scored on a day it had not seen;
+a range covers three random seeds. Outline quality is the median IoU of the uncovered layer on the 34
+lifted pictures, without the pixels that were marked as undecidable.
+
+| | not lifted, judged lifted | lifted, judged not lifted | outline quality |
+| --- | --- | --- | --- |
+| rules with the small networks | **0 of 26** | 10 of 34 | |
+| small patch network, trained from scratch | 20 to 22 | 0 | 0.82 to 0.85 |
+| ResNet-18, fine-tuned | 5 to 7 | 0 | |
+| frozen DINOv2 ViT-S/14, classification head | 3 to 4 | 0 | |
+| frozen DINOv2 ViT-S/14, segmentation head | 8 to 9 | 0 | **0.98** |
+
+Two more variants with a linear head on DINOv2 are left out; they were wrong on 5 to 7 and 12 to 14 of the 26.
+
+The DINOv2 segmentation head outlines the layer best by far, but it failed the criterion that was set first: no
+not-lifted picture may be judged lifted. On the 8 not-lifted pictures taken after the pull it was wrong on 6 or 7. So the
+rules stayed. The comparison favours the rules: they were tuned on these same pictures, and one of their small networks
+was trained on some of them.
+
+In a second round, with a larger area limit, it made no error on 19 never-seen pictures (10 not lifted, 9 lifted).
+Neither did the rules or the other models scored, and all 10 were taken before the pull, so this round settles nothing.
 
 ## Try it
 
@@ -82,8 +134,9 @@ camera position; they have to be measured again for any other.
 
 ## Limits
 
-- **No accuracy on real pictures is given here.** Everything you can run in this repository uses synthetic pictures.
-  They show that the code does what it says; they do not show how well it works on a real machine.
+- **There are few real-picture results, and the never-seen ones come from a single day** (see
+  [above](#results-on-real-pictures)). Everything you can run in this repository uses synthetic pictures: they show that
+  the code does what it says, not how well it works on a real machine.
 - **One picture cannot settle every case.** A hard-edged dark band right outside the sheet, or a dark object lying
   exactly on the corner, can look like an uncovered layer and give a wrong OK. The known cases are listed at the top of
   `cornergap.py`, and many of them are kept as tests that are expected to fail (`xfail`), so that they stay visible.
@@ -93,9 +146,9 @@ camera position; they have to be measured again for any other.
 
 This is the cleaned public export of a private repository, developed from October to December 2026 in about 490 commits.
 The work was done for a company's production machine, so the commit history stays private for confidentiality:
-it contains measurements from real pictures and details of the equipment.
+it contains internal notes and details of the equipment.
 
-The camera pictures, anything made from them (crops, labels, figures), the trained networks and the camera and machine
+The camera pictures, anything made from them (crops, labels, plots), the trained networks and the camera and machine
 interface are not published. `selftest_film.onnx` was trained on synthetic pictures only and must not judge real ones.
 
 The code comments and the messages of the tools are in Chinese, because the people who operate them read Chinese. The
