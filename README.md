@@ -1,7 +1,7 @@
 # sheet-lift-check
 
-A machine pulls a protective film off a sheet, starting at one corner. One fixed monochrome
-camera looks at that corner. This program answers a single question from the picture:
+A machine pulls the protective film off a sheet of **prepreg** (resin-impregnated fibre, the raw
+material of composite parts), starting at one corner. One fixed monochrome camera looks at that corner. This program answers a single question from the picture:
 **did the film corner lift, or does the machine have to pull again?**
 
 ![Synthetic examples with the program's answers](docs/demo.png)
