@@ -1,0 +1,48 @@
+{
+  "note": "Corner check, white backdrop: the default values, for the synthetic pictures of tests/corner_world.py. Every range under setup has to be measured again for a real station.",
+  "timeout_s": 20,
+  "corner": {
+    "image": [
+      2448,
+      2048
+    ],
+    "setup": {
+      "left_rows": [
+        1140,
+        1400
+      ],
+      "left_cols": [
+        1000,
+        1500
+      ],
+      "white": 245,
+      "top_cols": [
+        1150,
+        2440
+      ],
+      "top_rows": [
+        450,
+        900
+      ],
+      "corner_box": [
+        1040,
+        1270,
+        530,
+        830
+      ],
+      "dark": 90,
+      "length": 480,
+      "step": 4
+    },
+    "limits": {
+      "ok_width": 40.0,
+      "ng_width": 15.0,
+      "min_len": 120.0,
+      "near": 300.0,
+      "min_valid": 0.5,
+      "sharp": 7.0,
+      "flat_range": 40.0,
+      "texture": 20.0
+    }
+  }
+}

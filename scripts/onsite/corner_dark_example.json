@@ -1,0 +1,54 @@
+{
+  "note": "Corner check, dark backdrop, for the synthetic pictures of tests/corner_world.py. Every range under setup depends on camera, lamp and fixture and has to be measured again for a real station; the limits too. one_alone 1 accepts a pull that opened one edge without a before picture; paper_level, paper_width and paper_smear are for white paper under the sheet. Each of them accepts more and has known wrong-OK cases, see the module text of cornergap.py; remove them to be stricter.",
+  "timeout_s": 20,
+  "corner": {
+    "image": [
+      2448,
+      2048
+    ],
+    "setup": {
+      "backdrop": "dark",
+      "left_rows": [
+        900,
+        1090
+      ],
+      "left_cols": [
+        1030,
+        1140
+      ],
+      "top_cols": [
+        1100,
+        1560
+      ],
+      "top_rows": [
+        800,
+        960
+      ],
+      "corner_box": [
+        1030,
+        1140,
+        840,
+        970
+      ],
+      "length": 440,
+      "search_box": [
+        960,
+        1200,
+        760,
+        1470
+      ],
+      "search_all": 1
+    },
+    "limits": {
+      "min_len": 80.0,
+      "ok_width": 15.0,
+      "ng_width": 11.0,
+      "film_reach": 0.0,
+      "one_width": 40.0,
+      "one_alone": 1,
+      "paper_level": 120.0,
+      "paper_width": 45.0,
+      "paper_smear": 1
+    }
+  }
+}

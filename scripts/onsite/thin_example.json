@@ -1,0 +1,16 @@
+{
+  "note": "Thin transparent film. region is the part to look at (x0, x1, y0, y1 in whole-picture pixels), completely on the sheet and near the peel corner. The thresholds have to be measured again for a real station.",
+  "timeout_s": 20,
+  "thin": {
+    "image": [
+      2448,
+      2048
+    ],
+    "region": [
+      1232,
+      2032,
+      1040,
+      1840
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+[project]
+name = "sheet-lift-check"
+version = "0.1.0"
+description = "Did the film corner lift? Rule-based and small-network checks for one industrial camera"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Jinhan Lyu", email = "215129958+normanqvq@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.4.6",
+    "opencv-python>=5.0.0.93",
+]
+
+[dependency-groups]
+dev = [
+    "onnx>=1.23.2",
+    "onnxruntime>=1.31.1",
+    "pytest>=9.2.0",
+    "scipy>=1.17.1",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "wr"

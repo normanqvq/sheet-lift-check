@@ -1,0 +1,23 @@
+{
+  "note": "Thin transparent film with a second key (small network). The 64 zeros are a placeholder for the sha256 printed by the export. The network can only turn OK into NG; if the file is missing, damaged or unreadable the answer is NG.",
+  "timeout_s": 20,
+  "thin": {
+    "image": [
+      2448,
+      2048
+    ],
+    "region": [
+      1232,
+      2032,
+      1040,
+      1840
+    ],
+    "model": {
+      "file": "thin.onnx",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "thin_limits": {
+    "model_min": 0.55
+  }
+}
